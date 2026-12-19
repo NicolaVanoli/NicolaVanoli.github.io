@@ -85,8 +85,8 @@ function playIntro(delay = 0) {
 	field.assemble = 0;
 	gsap.timeline({ delay })
 		.to(field, { burst: 1, duration: 1.7, ease: 'power2.out' }, 0)
-		.to(field, { assemble: 1, duration: 2.4, ease: 'power3.inOut' }, 0.7)
-		.to(photo, { intro: 1, duration: 1.3, ease: 'power2.inOut' }, 2.7);
+		.to(field, { assemble: 1, duration: 2.2, ease: 'power3.inOut' }, 0.7)
+		.to(photo, { intro: 1, duration: 0.6, ease: 'power2.out' }, 2.55);
 }
 
 // Hovering the photo opens a hole in it where the particles underneath swirl.
@@ -214,6 +214,7 @@ const par = { x: 0, y: 0 };
 const hud = { x: $('[data-hud-x]'), y: $('[data-hud-y]'), p: $('[data-hud-progress]'), rail: $('[data-hud-rail]') };
 const sign = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(3);
 let morph = 0, turb = 0, hudFrame = 0, snap = true;
+const FIELD_DIM = 0.5;
 
 gsap.ticker.add((time, deltaMs) => {
 	const dt = Math.min(deltaMs / 1000, 0.1);
@@ -235,6 +236,8 @@ gsap.ticker.add((time, deltaMs) => {
 		par.y += (pointer.ny - par.y) * k;
 		field.setParallax(reduced ? 0 : par.x, reduced ? 0 : par.y);
 		field.setMorph(morph);
+		// Full strength for the intro and the hero, softer behind the sections' text.
+		field.dim = 1 - (1 - FIELD_DIM) * clamp(morph, 0, 1);
 		field.setTurbulence(turb);
 		field.render(dt);
 	}
@@ -320,7 +323,7 @@ function setupText() {
 	const sig = new SplitText('.signal__text', { type: 'words', wordsClass: 'w' });
 	gsap.fromTo(sig.words, { opacity: 0.1 }, {
 		opacity: 1, ease: 'none', stagger: 0.1,
-		scrollTrigger: { trigger: '.signal__text', start: 'top 78%', end: 'bottom 42%', scrub: true },
+		scrollTrigger: { trigger: '.signal__text', start: 'top 80%', end: 'center 45%', scrub: true },
 	});
 
 	gsap.from('.contact__title .char', {
@@ -446,9 +449,6 @@ function setupJourney() {
 			},
 		});
 		$$('.station').forEach((st) => ScrollTrigger.create({ trigger: st, containerAnimation: tween, start: 'left 70%', end: 'right 30%', toggleClass: 'is-active' }));
-		$$('.station__visual--img img').forEach((img) =>
-			gsap.fromTo(img, { xPercent: -7 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: img.parentElement, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } })
-		);
 		$$('.station__visual--ner mark').forEach((m, i) =>
 			gsap.from(m, { backgroundColor: 'rgba(0,0,0,0)', boxShadow: 'inset 0 0 0 0px rgba(0,0,0,0)', duration: 0.6, delay: i * 0.25, scrollTrigger: { trigger: m.closest('.station'), containerAnimation: tween, start: 'left 60%', once: true } })
 		);
@@ -625,7 +625,7 @@ const commands = [
 	{ group: 'Go to', glyph: '↳', label: 'Home', hint: 'Back to the portrait', keys: 'top start hero photo', run: () => go('#top') },
 	{ group: 'Go to', glyph: '↳', label: 'Manifesto', hint: 'Signal and noise', keys: 'signal', run: () => go('#signal') },
 	{ group: 'Go to', glyph: '↳', label: 'About me', hint: 'Mathematics, physics, then data', keys: 'who bio degrees mathematics physics msc bsc', run: () => go('#about') },
-	{ group: 'Go to', glyph: '↳', label: 'Journey', hint: 'Five stations, one line', keys: 'career experience timeline education', run: () => go('#journey') },
+	{ group: 'Go to', glyph: '↳', label: 'Journey', hint: 'From proofs to pricing', keys: 'career experience timeline education', run: () => go('#journey') },
 	{ group: 'Go to', glyph: '↳', label: 'Toolbox', hint: 'From GLMs to LLMs', keys: 'skills stack python sql genai llm', run: () => go('#stack') },
 	{ group: 'Go to', glyph: '↳', label: 'Generative AI', hint: 'LLMs, fine-tuning, conversational assistants', keys: 'genai gen ai llm gpt openai nlp chatbot prompt', run: () => go('#about') },
 	{ group: 'Go to', glyph: '↳', label: 'Selected work', hint: 'Projects on GitHub', keys: 'projects portfolio', run: () => go('#work') },
@@ -779,8 +779,7 @@ async function loadJokes() {
 		if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
 		return (await r.text()).split('\n').map((s) => s.trim()).filter(Boolean);
 	};
-	try { jokes = await get('https://raw.githubusercontent.com/NicolaVanoli/xai-research/main/jokes.txt'); }
-	catch { jokes = await get('assets/data/jokes.txt').catch(() => []); }
+	jokes = await get('assets/data/jokes.txt').catch(() => []);
 	return jokes;
 }
 

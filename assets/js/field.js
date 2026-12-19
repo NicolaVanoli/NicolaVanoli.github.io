@@ -102,7 +102,7 @@ const FRAG = /* glsl */ `#version 300 es
 precision mediump float;
 in vec4 vColor;
 in float vOver;
-uniform float uLight;
+uniform float uLight, uDim;
 out vec4 o;
 void main(){
   vec2 q = gl_PointCoord - 0.5;
@@ -111,11 +111,12 @@ void main(){
   float glow = (1.0 - d); glow *= glow;
   float dot_ = smoothstep(1.0, 0.45, d);
   float a = mix(glow, mix(dot_, glow, 0.35), max(vOver, uLight * 0.7)) * vColor.a;
+  a *= mix(uDim, 1.0, vOver);   // the shapes behind text fade; the photo never does
   // On paper the glowing shapes become ink: lightness flips, hue stays.
   // The photo (vOver = 1) always keeps its true colours.
   vec3 col = vColor.rgb;
   float lum = dot(col, vec3(0.299, 0.587, 0.114));
-  col = mix(col, clamp(col + (1.0 - 2.0 * lum) * 0.9, 0.0, 1.0), uLight * (1.0 - vOver));
+  col = mix(col, clamp(col + (1.0 - 2.0 * lum) * 0.72, 0.0, 1.0), uLight * (1.0 - vOver));
   o = vec4(col * a, a * mix(vOver, 1.0, uLight));
 }`;
 
@@ -124,7 +125,10 @@ void main(){
 function layouts(aspect, wide) {
   const m = !wide;
   return {
-    collision: { x: 0, y: m ? 0.08 : 0.02, z: 0, s: m ? 0.62 : 1.12, tilt: 0.28, spin: 0, sway: 0.55, a: 1, size: 1, over: 0 },
+    // Beside the manifesto on wide screens, below it on narrow ones, so the text stays readable.
+    collision: { x: m ? 0 : 0.54, y: m ? -0.56 : 0.02, z: 0, s: m ? 0.28 : 0.6, tilt: 0.28, spin: 0, sway: 0.55, a: 1, size: 1, over: 0 },
+    // The intro burst still fills the middle of the screen.
+    intro: { x: 0, y: m ? 0.08 : 0.02, z: 0, s: m ? 0.62 : 1.12, tilt: 0.28, spin: 0, sway: 0.55, a: 1, size: 1, over: 0 },
     // The portrait normally follows the photo frame in the page (see setAnchor).
     portrait: { x: m ? 0 : 0.45, y: m ? 0.3 : 0, z: 0, s: m ? 0.5 : 0.9, tilt: 0, spin: 0, a: 1, size: 1, over: 1 },
     embeddings: { x: m ? 0 : 0.5, y: m ? 0.42 : 0.02, z: 0, s: m ? 0.55 : 0.95, tilt: 0.25, spin: 0.09, a: m ? 0.6 : 1, size: 1.1, over: 0 },
@@ -143,6 +147,8 @@ export class Field {
     this.canvas = canvas;
     this.reduced = reduced;
     this.light = light ? 1 : 0;
+    // Opacity of the shapes (not the photo), set from outside as the page scrolls.
+    this.dim = 1;
     this.N = count;
     this.gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
     this.ok = !!this.gl;
@@ -271,7 +277,7 @@ export class Field {
   }
 
   #place(name) {
-    const L = this.layout[name];
+    const L = name === 'collision' && this.assemble < 1 ? this.layout.intro : this.layout[name];
     const halfH = this.camZ * this.tanHalf, halfW = halfH * this.aspect;
     const A = this.anchors[name];
     if (A) {
@@ -329,6 +335,7 @@ export class Field {
     gl.uniform1f(u.uProgress, p);
     gl.uniform1f(u.uIntro, this.burst);
     gl.uniform1f(u.uLight, this.light);
+    gl.uniform1f(u.uDim, this.dim);
     gl.uniform1f(u.uSize, this.size);
     gl.uniform1f(u.uPR, this.dpr);
     gl.uniform1f(u.uTurb, this.turb);

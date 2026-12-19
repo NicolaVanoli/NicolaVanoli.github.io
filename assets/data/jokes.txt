@@ -7,7 +7,6 @@ A SQL query walks into a bar, walks up to two tables, and asks, “Can I join yo
 Why should you take a data scientist with you into the jungle? Answer: They can take care of Python problems
 I don’t know any programming, but I still use Excel in my field!
 Data is like people – interrogate it hard enough and it will tell you whatever you want to hear.
-Don’t get it? We can help. Check out our in-person data science Bootcamp or online data science certificate program.
 Statistics may be dull, but it has its moments.
 You are so mean that your standard deviation is zero.
 Did you hear the one about the statistician? Probably….
@@ -18,9 +17,37 @@ Parent: If all your friends jumped off a bridge, would you follow them? Machine 
 “This new display can recognize speech” “What?” “This nudist play can wreck a nice beach”
 Why did the naive Bayesian suddenly feel patriotic when he heard fireworks? Answer: He assumed independence
 What do you call a program that identifies spa treatments? Facial recognition!
-I have a joke about deep learning, but I can’t explain it. 
+I have a joke about deep learning, but I can’t explain it.
 I have a statistics joke, but it’s not significant.
 What do you get when you cross a mosquito with a mountain climber? Nothing. You can’t cross a vector and a scalar.
 I used to think correlation implied causation. Then I took a Statistics class. Now, I don't.
 What does a Machine Learning specialist and a Fashion Designer have in common? They both specialize in curve-fitting.
 When the first device with AI takes a picture of itself… It’ll be selfie aware.
+I asked an LLM for a data science joke. It gave me three, cited two papers that don’t exist, and was very confident about all of it.
+My model has 99% accuracy. The dataset is 99% negatives.
+A statistician drowned crossing a river that was, on average, three feet deep.
+Overfitting is when your model remembers every answer and forgets the question.
+Gradient descent: walking downhill blindfolded, one small step at a time, and calling it learning.
+My p-value and I have an agreement: below 0.05 I believe it, above 0.05 I collect more data.
+An actuary, a physicist and a data scientist walk into a bar. The actuary prices the round, the physicist assumes a spherical bartender, and the data scientist asks for a bigger sample.
+Prompt engineering is asking nicely, with version control.
+Physicists approximate a cow as a sphere. Data scientists approximate it as a 768-dimensional vector.
+I told my LLM to be concise. It replied with a 400-word apology for being verbose.
+How many Bayesians does it take to change a light bulb? It depends on your prior.
+Machine learning: you can’t write the rules, so you let the data write them. Then you can’t read them either.
+I A/B tested this joke. Version A wasn’t funny either.
+Why did the transformer go to therapy? Attention issues.
+Classic ML: garbage in, garbage out. Generative AI: garbage in, beautifully formatted garbage out.
+The model works on my laptop. Sadly, my laptop is not in production.
+To err is human. To err at scale, you need a pipeline.
+Why do physicists make good data scientists? They’re used to ignoring friction, air resistance and missing values.
+I’m 95% confident this joke is funny. Please don’t ask about the interval.
+An LLM walks into a bar. Then it walks into the bar again, slightly differently: the temperature was set to 0.8.
+Why shouldn’t LLMs sell insurance? They’d happily pay out on claims for things that never happened.
+Data scientists never die. They just stop being significant.
+Why is XGBoost so humble? It knows it’s just a lot of weak learners working together.
+My neural network and I have a lot in common: nobody knows what goes on inside, but the outputs are mostly fine.
+A data scientist’s favourite exercise? Cross-validation. Five folds, every morning.
+I tried to tell a joke about missing values, but I forgot the NaN.
+The first rule of feature engineering: never talk about the target. The second rule: seriously, that’s leakage.
+Why did the actuary break up with the data scientist? Too much variance in the relationship.

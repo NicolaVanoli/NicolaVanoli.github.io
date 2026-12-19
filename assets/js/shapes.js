@@ -103,7 +103,7 @@ export function collision(N) {
   });
   for (let j = 0; j < nBeam; j++, i++) {
     const side = j % 2 ? 1 : -1;
-    const x = side * (0.03 + Math.pow(r(), 0.7) * 2.3);
+    const x = side * (0.03 + Math.pow(r(), 0.7) * 1.5);
     put(S, i, x, gauss(r) * 0.006, gauss(r) * 0.006, mix(P.ice, P.cream, r() * 0.5), 0.55, -Math.abs(x) * 0.8, 0.8);
   }
   for (let j = 0; j < nCore; j++, i++) {
