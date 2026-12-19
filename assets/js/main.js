@@ -10,6 +10,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+// Phones get a simpler site: no particle field, no loader, no smooth scroll.
+const lite = root.classList.contains('is-lite');
 const isMac = /Mac|iPhone|iPad/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent);
 
 const EMAIL = 'nicolavanoli96@gmail.com';
@@ -38,14 +40,14 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 const small = Math.min(innerWidth, innerHeight) < 700;
 let field = null;
-try {
+if (!lite) try {
 	field = new Field($('.field'), { count: small ? 9000 : 16384, reduced, light: true, photo: $('.hero__frame img')?.getAttribute('src') });
 	if (!field.ok) field = null;
 } catch (err) {
 	console.warn('Particle field disabled:', err);
 	field = null;
 }
-if (!field) root.classList.add('no-gl');
+if (!field && !lite) root.classList.add('no-gl');
 $$('[data-hud-count]').forEach((el) => (el.textContent = field ? field.N.toLocaleString('en-US') : '0'));
 
 /* Hero photo: the particles assemble into it, then it takes over ----------- */
@@ -63,7 +65,7 @@ const photo = {
 };
 
 function photoTick() {
-	if (!photo.frame || scrollY > innerHeight * 1.6) return;
+	if (lite || !photo.frame || scrollY > innerHeight * 1.6) return;
 	const r = photo.frame.getBoundingClientRect();
 	field?.setAnchor('portrait', { x: r.left + r.width / 2, y: r.top + r.height / 2, h: r.height * 0.975 });
 	// Scrolling away dissolves the photo back into its particles, just before they leave.
@@ -103,7 +105,7 @@ if (fine && !reduced && field && photo.frame) {
 /* Smooth scroll ------------------------------------------------------------ */
 
 let lenis = null;
-if (!reduced && Lenis) {
+if (!reduced && !lite && Lenis) {
 	lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 });
 	lenis.on('scroll', ScrollTrigger.update);
 	gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -320,8 +322,7 @@ function setupText() {
 		gsap.from(el, { y: 50, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
 	});
 
-	const sig = new SplitText('.signal__text', { type: 'words', wordsClass: 'w' });
-	gsap.fromTo(sig.words, { opacity: 0.1 }, {
+	if (!lite) gsap.fromTo(new SplitText('.signal__text', { type: 'words', wordsClass: 'w' }).words, { opacity: 0.1 }, {
 		opacity: 1, ease: 'none', stagger: 0.1,
 		scrollTrigger: { trigger: '.signal__text', start: 'top 80%', end: 'center 45%', scrub: true },
 	});
@@ -332,7 +333,7 @@ function setupText() {
 	});
 	gsap.set('.contact__word', { overflow: 'hidden', verticalAlign: 'top' });
 
-	gsap.to('.hero__title', {
+	if (!lite) gsap.to('.hero__title', {
 		yPercent: -18, opacity: 0.25, ease: 'none',
 		scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
 	});
@@ -393,7 +394,7 @@ function roller() {
 async function runLoader() {
 	const loader = $('.loader');
 	if (!loader) return false;
-	if (reduced) { loader.remove(); return false; }
+	if (reduced || lite) { loader.remove(); return false; }
 	lenis?.stop();
 	const count = $('.loader__count span');
 	const bar = $('.loader__bar i');

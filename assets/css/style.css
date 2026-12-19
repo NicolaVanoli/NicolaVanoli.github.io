@@ -743,6 +743,19 @@ section { position: relative; padding: clamp(110px, 16vh, 180px) var(--pad); }
 .is-safe .loader { display: none !important; }
 .is-safe [data-reveal], .is-safe .hero__line { visibility: visible !important; }
 
+/* Phones (.is-lite, set before first paint): no particle field, no loader,
+   and none of the empty space the shapes needed. */
+.is-lite .field, .is-lite .loader, .is-lite .grain, .is-lite .bar__explore { display: none !important; }
+.is-lite .hero__frame img { -webkit-mask-image: none; mask-image: none; }
+.is-lite .lab__globe { display: none; }
+/* A paper strip behind the header, so text no longer scrolls through it. */
+.is-lite body::before { content: ''; position: fixed; inset: 0 0 auto 0; height: 72px; z-index: 110; background: var(--bg); border-bottom: 1px solid var(--rule); pointer-events: none; }
+.is-lite section { padding-top: 72px; padding-bottom: 72px; }
+.is-lite .hero { padding-top: 84px; padding-bottom: 32px; }
+.is-lite .signal, .is-lite .about, .is-lite .stack, .is-lite .work, .is-lite .lab, .is-lite .joke, .is-lite .contact { min-height: 0; }
+.is-lite .about__col { background: none; padding-top: 0; }
+.is-lite .contact { padding-bottom: 96px; }
+
 /* Responsive -------------------------------------------------------------- */
 
 @media (max-width: 1100px) {

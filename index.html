@@ -22,7 +22,7 @@
 	<link rel="preload" href="assets/fonts/JetBrainsMono-var.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="images/nicola-web.jpg" as="image">
 	<link rel="stylesheet" href="assets/css/style.css">
-	<script>document.documentElement.className = 'js'; window.__safe = setTimeout(function () { document.documentElement.classList.add('is-ready', 'is-safe'); }, 8000);</script>
+	<script>document.documentElement.className = 'js' + (matchMedia('(max-width: 899px)').matches ? ' is-lite' : ''); window.__safe = setTimeout(function () { document.documentElement.classList.add('is-ready', 'is-safe'); }, 8000);</script>
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
@@ -308,7 +308,7 @@
 			<div class="lab__head">
 				<p class="label mono">(05) Lab</p>
 				<h2 class="h2" data-reveal>The <span class="nw"><em>lab</em>.</span></h2>
-				<p class="lab__sub" data-fade>Small apps I built for fun and for friends. They're live: go and play. The globe behind this text marks Brescia and its antipode.</p>
+				<p class="lab__sub" data-fade>Small apps I built for fun and for friends. They're live: go and play.<span class="lab__globe"> The globe behind this text marks Brescia and its antipode.</span></p>
 			</div>
 			<div class="lab__grid">
 				<a class="card" href="chess/" data-cursor="Play">
